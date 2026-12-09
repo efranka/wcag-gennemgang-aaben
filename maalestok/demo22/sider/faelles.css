@@ -1,0 +1,11 @@
+/* Demoforeningen: bevidst fast bredde (1.4.10), links kun kendt på farve (1.4.1). */
+body { font: 16px/1.4 Arial, sans-serif; color: #333; margin: 0; background: #fff; }
+.side { width: 900px; margin: 0 auto; padding: 16px; }
+header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #ccc; padding-bottom: 8px; }
+nav a, footer a { margin-right: 16px; color: #0b4f8a; }
+p a { color: #3a3a55; text-decoration: none; }
+label { display: block; margin-top: 12px; font-weight: bold; }
+input { padding: 6px; font-size: 16px; }
+.ugyldig { border: 2px solid #d00; }
+button.naeste { margin-top: 16px; padding: 10px 24px; font-size: 16px; }
+footer { margin-top: 40px; border-top: 2px solid #ccc; padding-top: 8px; }

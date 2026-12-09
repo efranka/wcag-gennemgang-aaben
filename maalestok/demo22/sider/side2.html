@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="da">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tilmelding, trin 2 af 3 – Demoforeningen</title>
+<link rel="stylesheet" href="faelles.css"></head>
+<body><div class="side">
+<header>
+  <strong>Demoforeningen</strong>
+  <!-- 3.2.3: anden rækkefølge; 3.2.4: Forside hedder nu Hjem -->
+  <nav aria-label="Hovedmenu"><a href="om.html">Om os</a><a href="index.html">Hjem</a><a href="medlemskab.html">Medlemskab</a></nav>
+</header>
+<main>
+  <h1>Dine oplysninger</h1>
+  <p>Trin 2 af 3.</p>
+  <!-- 3.3.7: e-mail skal tastes igen -->
+  <label for="email">E-mail</label>
+  <input id="email" name="email" type="email" autocomplete="email">
+  <label for="postnr">Postnummer</label>
+  <input id="postnr" name="postnr" inputmode="numeric" autocomplete="postal-code">
+  <p id="fejl" hidden style="color:#d00"></p>
+  <button class="naeste" id="naeste">Næste</button>
+  <!-- 3.2.6: Hjælp står nu i bunden -->
+  <footer><a href="presse.html">Presse</a><a href="job.html">Job</a><a href="privatliv.html">Privatlivspolitik</a><a href="hjaelp.html">Hjælp</a></footer>
+</main>
+</div>
+<script>
+  // 4.1.3: fejlsammendrag vises uden live-område og uden at fokus flyttes; ikke koblet til felterne.
+  document.getElementById('naeste').addEventListener('click', () => {
+    const e = document.getElementById('email'), p = document.getElementById('postnr'), f = document.getElementById('fejl');
+    const mangler = [];
+    if (!e.value) mangler.push('Udfyld e-mail');
+    if (!/^\d{4}$/.test(p.value)) mangler.push('Udfyld postnummer med 4 cifre');
+    if (mangler.length) { f.textContent = 'Der er fejl: ' + mangler.join('. ') + '.'; f.hidden = false; return; }
+    location.href = 'side3.html';
+  });
+</script>
+</body></html>

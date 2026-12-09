@@ -1,0 +1,13 @@
+{
+  "name": "wcag-gennemgang",
+  "owner": {
+    "name": "wcag-gennemgang"
+  },
+  "plugins": [
+    {
+      "name": "wcag-gennemgang",
+      "source": "./",
+      "description": "WCAG 2.2-gennemgang side for side sammen med Claude."
+    }
+  ]
+}

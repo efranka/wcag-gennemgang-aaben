@@ -1,0 +1,14 @@
+{
+  "titel": "Eksempel: formular med to felter",
+  "url": "https://www.example.dk/formular",
+  "trin": [
+    { "cookiesAfvis": true, "valgfri": true },
+    { "tabTil": "Fornavn" },
+    { "udfyld": "Testfrank" },
+    { "tab": 1 },
+    { "udfyld": "Testersen" },
+    { "tabTil": "Næste" },
+    { "tryk": "Enter", "vent": 1500 },
+    { "tab": 6 }
+  ]
+}

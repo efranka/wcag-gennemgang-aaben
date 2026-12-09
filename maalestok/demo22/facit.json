@@ -1,0 +1,30 @@
+{
+  "titel": "Egen 2.2-demo (Demoforeningen)",
+  "kilde": "Egen demo i maalestok/demo22/sider med bevidste fejl i kriterier fra WCAG 2.1 og 2.2, som W3C's BAD (2012) ikke har. Fejlene står som kommentarer i HTML'en. Serveres lokalt under kørslen.",
+  "beskrivelse": "tre sider: trin 1 → trin 2 → trin 3, stop før «Send tilmelding»",
+  "lokal": "sider",
+  "start": "index.html",
+  "sider": [
+    { "nr": 1, "navn": "trin-1", "videre": [{ "tabTil": "E-mail" }, { "udfyld": "test@example.com" }, { "klik": "Næste" }] },
+    { "nr": 2, "navn": "trin-2", "videre": [{ "tabTil": "E-mail" }, { "udfyld": "test@example.com" }, { "tabTil": "Postnummer" }, { "udfyld": "1234" }, { "klik": "Næste" }] },
+    { "nr": 3, "navn": "trin-3", "videre": null }
+  ],
+  "regler": "Som BAD: fundet, når mindst én detektor slår ud på alle sider i 'sider'. maal = wcag's målinger (aendring, tekstafstand, reflow, validering-uden-tekst, validering-uden-annoncering); tvaers = kandidat fra sammenligningen på tværs af sider.",
+  "fejl": [
+    { "id": "1.4.1", "wcag": "1.4.1", "hvad": "Link i brødtekst kun kendt på farve", "sider": [1], "type": "auto", "axe": ["link-in-text-block"], "bevis": "linksUdenUnderstregning" },
+    { "id": "1.4.10", "wcag": "1.4.10", "hvad": "Fast bredde på 900 px; vandret scroll ved 320 px", "sider": [1, 2, 3], "type": "auto", "maal": ["reflow"] },
+    { "id": "1.4.12", "wcag": "1.4.12", "hvad": "Boks med fast højde skærer tekst af med mere afstand", "sider": [1], "type": "auto", "maal": ["tekstafstand"] },
+    { "id": "1.4.13", "wcag": "1.4.13", "hvad": "Hjælpetekst ved fokus kan ikke lukkes med Esc", "sider": [1], "type": "auto", "tab": ["indhold-ved-fokus"] },
+    { "id": "2.4.11", "wcag": "2.4.11", "hvad": "Fast banner i bunden dækker elementer med fokus", "sider": [1], "type": "auto", "tab": ["fokus-skjult"] },
+    { "id": "2.5.8", "wcag": "2.5.8", "hvad": "Tre ikonknapper på 14 px tæt sammen", "sider": [1], "type": "auto", "axe": ["target-size"] },
+    { "id": "3.2.2", "wcag": "3.2.2", "hvad": "Sprogvalg skifter side uden varsel", "sider": [1], "type": "auto", "maal": ["aendring"] },
+    { "id": "3.3.1", "wcag": "3.3.1", "hvad": "Fejl vises kun med rød kant og aria-invalid, uden tekst", "sider": [1], "type": "auto", "maal": ["validering-uden-tekst"] },
+    { "id": "4.1.3", "wcag": "4.1.3", "hvad": "Fejlsammendrag vises uden live-område og uden at fokus flyttes", "sider": [2], "type": "auto", "maal": ["validering-uden-annoncering"] },
+    { "id": "3.2.3", "wcag": "3.2.3", "hvad": "Menuen har en anden rækkefølge på trin 2", "sider": [2], "type": "auto", "tvaers": ["3.2.3"] },
+    { "id": "3.2.4", "wcag": "3.2.4", "hvad": "Forside hedder Hjem på trin 2", "sider": [2], "type": "auto", "tvaers": ["3.2.4"] },
+    { "id": "3.2.6", "wcag": "3.2.6", "hvad": "Hjælp flytter fra toppen til bunden på trin 2", "sider": [2], "type": "auto", "tvaers": ["3.2.6"] },
+    { "id": "3.3.7", "wcag": "3.3.7", "hvad": "E-mail skal tastes igen på trin 2", "sider": [2], "type": "auto", "tvaers": ["3.3.7"] },
+    { "id": "3.3.8", "wcag": "3.3.8", "hvad": "Indsæt er spærret i adgangskodefeltet", "sider": [3], "type": "menneske" },
+    { "id": "2.5.7", "wcag": "2.5.7", "hvad": "Emner kan kun sorteres ved at trække", "sider": [3], "type": "menneske" }
+  ]
+}

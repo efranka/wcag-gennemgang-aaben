@@ -1,0 +1,5 @@
+{
+  "name": "wcag-gennemgang",
+  "description": "WCAG 2.2-gennemgang side for side sammen med Claude: skill, kommandoer og skabeloner til en rapport i almindeligt dansk. Kør installationen (install.sh) én gang for at hente tab-gennemgang og browserne.",
+  "version": "0.1.0"
+}

@@ -1,0 +1,9 @@
+{
+  "titel": "BAD før: tabbing og læserækkefølge (prøve)",
+  "url": "https://www.w3.org/WAI/demos/bad/before/home.html",
+  "trin": [
+    { "tab": "rundt", "max": 150 },
+    { "note": "Læserækkefølge (prøve): tilgængelighedstræet i dokumentrækkefølge, kun Chromium." },
+    { "laes": true }
+  ]
+}

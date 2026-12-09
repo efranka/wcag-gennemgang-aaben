@@ -1,0 +1,10 @@
+{
+  "name": "wcag-gennemgang",
+  "version": "0.2.0",
+  "description": "WCAG 2.2-gennemgang side for side sammen med en AI: kommandoer, skill og en lokal MCP-server.",
+  "bin": { "wcag": "bin/wcag.cjs", "wcag-gennemgang-mcp": "bin/mcp-server.cjs" },
+  "engines": { "node": ">=18" },
+  "files": ["bin", "scripts", "skabeloner", "skills", "kriterier", "laering", "README.md", ".claude-plugin"],
+  "license": "MIT",
+  "private": true
+}

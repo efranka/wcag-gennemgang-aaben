@@ -1,0 +1,39 @@
+{
+  "kilde": "W3C, Before and After Demonstration (BAD), evalueringsrapporterne for de utilgængelige sider: https://www.w3.org/WAI/demos/bad/before/reports/<side>.html (status 20. februar 2012, WCAG 2.0). Kun niveau A og AA. 4.1.1 Parsing er udeladt (udgået i WCAG 2.2).",
+  "start": "https://www.w3.org/WAI/demos/bad/before/home.html",
+  "sider": [
+    { "nr": 1, "navn": "home", "videre": [{ "klik": "News" }] },
+    { "nr": 2, "navn": "news", "videre": [{ "klik": "Tickets" }] },
+    { "nr": 3, "navn": "tickets", "videre": [{ "klik": "Survey" }] },
+    { "nr": 4, "navn": "survey", "videre": null }
+  ],
+  "regler": "Automatisk: rækken tæller som fundet, når mindst én af detektorerne slår ud på alle sider i 'sider'; delvist, når den slår ud på nogle af dem; misset, når den ikke slår ud. axe tæller kun overtrædelser (ikke 'skal vurderes'). tab tæller advarselskoder i Chromium eller WebKit. 'menneske' tælles ikke som værktøjets miss. maal tæller wcag's målinger af tilstande (fx aendring: et valg skifter kontekst). axe tæller også axe efter udløst validering.",
+  "om_bevis": "bevis = uddrag fra sideinfo.js, der peger Claude på fejlen (kandidat med bevis). Tæller ikke som fundet; vises for sig. indpakning = tekster fra W3C's ramme om demoen, der ikke tæller som bevis.",
+  "indpakning": "^(Overview|Home|Demo starts here|Inaccessible|Accessible|Improving a Web site|Current location)\\b",
+  "fejl": [
+    { "id": "1.1.1", "wcag": "1.1.1", "hvad": "Billeder uden eller med forkert alternativ tekst", "sider": [1, 2, 3, 4], "type": "auto", "axe": ["image-alt", "input-image-alt", "area-alt", "role-img-alt"] },
+    { "id": "1.3.1-felter", "wcag": "1.3.1", "hvad": "Felter og lister uden programmatisk label (F68)", "sider": [1, 2, 3, 4], "type": "auto", "axe": ["label", "select-name"] },
+    { "id": "1.3.1-tabeller", "wcag": "1.3.1", "hvad": "Datatabeller uden korrekte overskriftsceller (F46)", "sider": [3, 4], "type": "auto", "axe": ["empty-table-header", "th-has-data-cells", "td-headers-attr", "td-has-header"] },
+    { "id": "1.3.1-overskrifter", "wcag": "1.3.1", "hvad": "Overskrifter lavet med stil, ikke kodet som overskrifter (F2)", "sider": [1, 2, 3, 4], "type": "menneske", "bevis": "falskeOverskrifter" },
+    { "id": "1.3.2", "wcag": "1.3.2", "hvad": "Layouttabeller og CSS-placering giver forkert læserækkefølge", "sider": [1, 2, 3, 4], "type": "menneske" },
+    { "id": "1.4.1-links", "wcag": "1.4.1", "hvad": "Links i tekst kun kendt på farve (F73)", "sider": [1, 2, 3, 4], "type": "auto", "axe": ["link-in-text-block"], "bevis": "linksUdenUnderstregning" },
+    { "id": "1.4.1-felter", "wcag": "1.4.1", "hvad": "Påkrævede eller fejlbehæftede felter kun vist med farve (F81)", "sider": [4], "type": "menneske" },
+    { "id": "1.4.3", "wcag": "1.4.3", "hvad": "Tekst med for lav kontrast", "sider": [1, 2, 3, 4], "type": "auto", "axe": ["color-contrast"] },
+    { "id": "1.4.5", "wcag": "1.4.5", "hvad": "Tekst i billeder (menu, overskrifter)", "sider": [1, 2, 3, 4], "type": "menneske" },
+    { "id": "2.1.1-fokus", "wcag": "2.1.1", "hvad": "Script fjerner fokus, når elementet får det (F55)", "sider": [1, 2, 3, 4], "type": "auto", "tab": ["fokus-fjernet", "fokus-fjernet-starter-forfra"] },
+    { "id": "2.1.1-mus", "wcag": "2.1.1", "hvad": "Funktioner kun med mus-hændelser (F54)", "sider": [1, 2, 3, 4], "type": "menneske" },
+    { "id": "2.4.1", "wcag": "2.4.1", "hvad": "Ingen mulighed for at springe gentagne blokke over (i selve demoen)", "sider": [1, 2, 3, 4], "type": "auto", "axe": ["bypass", "skip-link"] },
+    { "id": "2.4.2", "wcag": "2.4.2", "hvad": "Sidetitlen beskriver ikke indholdet (F25)", "sider": [1, 2, 3, 4], "type": "menneske" },
+    { "id": "2.4.3", "wcag": "2.4.3", "hvad": "Fokusrækkefølge i formularen giver ikke mening (F85)", "sider": [4], "type": "menneske" },
+    { "id": "2.4.4-tomme", "wcag": "2.4.4", "hvad": "Links uden tekst (billede med tom alt som eneste indhold, F89)", "sider": [1, 2, 3, 4], "type": "auto", "axe": ["link-name"] },
+    { "id": "2.4.4-uklare", "wcag": "2.4.4", "hvad": "Uklare linktekster («Click here», «Read More...», F63/F84)", "sider": [1, 3, 4], "type": "menneske", "bevis": "uklareLinks" },
+    { "id": "2.4.6", "wcag": "2.4.6", "hvad": "Overskrifter og labels beskriver ikke emnet (ikke kodet som overskrifter)", "sider": [1, 2, 3, 4], "type": "menneske" },
+    { "id": "2.4.7", "wcag": "2.4.7", "hvad": "Fokus ikke synligt (fjernet med script eller outline fjernet, F55/F78)", "sider": [1, 2, 3, 4], "type": "auto", "tab": ["fokus-fjernet", "fokus-fjernet-starter-forfra", "intet-fokusmaerke"] },
+    { "id": "3.1.1", "wcag": "3.1.1", "hvad": "Sidens sprog er ikke angivet", "sider": [1, 2, 3, 4], "type": "auto", "axe": ["html-has-lang", "html-lang-valid"] },
+    { "id": "3.2.1", "wcag": "3.2.1", "hvad": "Fokus fjernes, når elementet får fokus (F55)", "sider": [1, 2, 3, 4], "type": "auto", "tab": ["fokus-fjernet", "fokus-fjernet-starter-forfra"] },
+    { "id": "3.2.2", "wcag": "3.2.2", "hvad": "Valg i listen skifter side uden varsel", "sider": [1, 2, 3, 4], "type": "auto", "maal": ["aendring"] },
+    { "id": "3.2.4", "wcag": "3.2.4", "hvad": "Samme funktion har forskellige navne på tværs af sider", "sider": [1, 2, 3, 4], "type": "menneske" },
+    { "id": "3.3.2", "wcag": "3.3.2", "hvad": "Felter uden label eller instruktion", "sider": [4], "type": "auto", "axe": ["label", "select-name"] },
+    { "id": "4.1.2", "wcag": "4.1.2", "hvad": "Felter, lister og links uden navn (F68/F89), fokustilstand fjernet (F79)", "sider": [1, 2, 3, 4], "type": "auto", "axe": ["link-name", "select-name", "label", "button-name"], "tab": ["navn-mangler"] }
+  ]
+}

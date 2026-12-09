@@ -1,0 +1,22 @@
+{
+  "om": "Én kort linje pr. advarselstype: hvordan brugeren selv tjekker det, også med kun tastatur (uden skærmlæser). Vises i præsentationen. Nøgler: axe:<regel> og maal:<måling>; dem ejer wcag-gennemgang. Teksterne til tab-gennemgangs egne advarselskoder ejer tab-gennemgang; de står i rapport.json (saadanTjekker og typer) og bruges derfra. DevTools = browserens udviklerværktøjer (højreklik på elementet > Undersøg); fanen hedder «Tilgængelighed» eller «Accessibility».",
+  "axe:color-contrast": "Ser teksten svag ud mod baggrunden? Farvevælgeren i DevTools (Elementer > Styles, klik på farven) viser kontrasten; den skal være mindst 4,5:1.",
+  "axe:image-alt": "Højreklik på billedet > Undersøg: har img en alt? DevTools > Tilgængelighed viser «Name».",
+  "axe:link-name": "DevTools > Tilgængelighed på linket: er «Name» tom? Typisk et link, der kun er et billede uden alt.",
+  "axe:button-name": "DevTools > Tilgængelighed på knappen: er «Name» tom?",
+  "axe:label": "Klik på feltets tekst: kommer markøren i feltet? DevTools > Tilgængelighed viser, om feltet har et navn.",
+  "axe:select-name": "DevTools > Tilgængelighed på listen: er «Name» tom?",
+  "axe:html-has-lang": "Højreklik > Vis kilde: har <html> en lang (fx lang=\"da\")?",
+  "axe:target-size": "Hold musen over elementet med DevTools åben: er det mindst 24 × 24 px, eller er der plads nok omkring det?",
+  "axe:link-in-text-block": "Kan du se linket i teksten uden at kende farven (fx understreget)?",
+  "axe:region": "Best practice: indhold uden for landmarks (header, nav, main, footer). DevTools > Tilgængelighed viser strukturen.",
+  "axe:landmark-one-main": "Best practice: siden mangler <main>. Højreklik > Undersøg og søg efter main.",
+  "axe:heading-order": "Er overskrifterne i rækkefølge (h1, h2, h3 …)? DevTools > Tilgængelighed eller en overskriftsliste viser niveauerne.",
+  "axe:aria-dialog-name": "DevTools > Tilgængelighed på dialogen: har den et navn?",
+  "axe:*": "Se reglens forklaring (linket i axe-tabellen) og elementet med DevTools > Tilgængelighed eller Elementer.",
+  "maal:3.2.2": "Vælg noget andet i listen med tastaturet: skifter siden, uden at du har trykket på en knap?",
+  "maal:1.4.10": "Gør browservinduet smalt (eller zoom 400 %): skal du scrolle til siden for at læse?",
+  "maal:1.4.12": "Se målingens billede eller brug et bogmærke til tekstafstand: bliver tekst skåret af?",
+  "maal:3.3.1": "Tryk Næste uden at udfylde: står der i tekst, hvad der er galt, ved feltet?",
+  "maal:4.1.3": "Kommer der en besked uden at fokus flytter? Med skærmlæser: læses den op? Uden skærmlæser: kan kun koden (role=status/alert) vise det."
+}

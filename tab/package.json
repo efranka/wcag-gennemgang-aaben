@@ -1,0 +1,14 @@
+{
+  "name": "tab-gennemgang",
+  "version": "0.1.0",
+  "description": "Tabber en webside igennem med tastaturet, tager skærmbilleder og skriver en rapport til WCAG-gennemgang (fokusrækkefølge, fokusmærke, tilgængelige navne).",
+  "bin": { "tab-gennemgang": "bin/tab-gennemgang.cjs" },
+  "files": ["bin", "scenarios", "skills", ".claude-plugin", "README.md"],
+  "scripts": {
+    "setup": "playwright install chromium webkit",
+    "test": "node test/chromium-flag.test.cjs && node test/forbind.test.cjs"
+  },
+  "dependencies": { "playwright": "^1.50.0" },
+  "engines": { "node": ">=18" },
+  "keywords": ["wcag", "accessibility", "tilgængelighed", "keyboard", "tab", "playwright"]
+}

@@ -1,0 +1,10 @@
+{
+  "titel": "Lærings-sæt (eksempler fra fejllogen)",
+  "kilde": "Eksempler, der er lagt ind med `wcag laer --til-maalestok <id>` efter at et menneske har godkendt dem. Hver side er et lille eksempel på noget, værktøjet overså (skal melde), eller en falsk alarm (må ikke melde). Ingen personoplysninger.",
+  "beskrivelse": "eksempler fra lærings-loggen, kædet sammen med «Næste eksempel» (en tom navigation sidst på hver side)",
+  "lokal": "sider",
+  "start": "",
+  "sider": [],
+  "regler": "Som BAD: fundet, når mindst én detektor slår ud på siden. For falsk alarm («må IKKE melde») er fundet = ingen melding.",
+  "fejl": []
+}

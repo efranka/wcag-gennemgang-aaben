@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="da">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tilmelding, trin 3 af 3 – Demoforeningen</title>
+<link rel="stylesheet" href="faelles.css">
+<style>.emner li { padding: 8px; margin: 4px 0; background: #eef; cursor: grab; width: 300px; }</style></head>
+<body><div class="side">
+<header>
+  <strong>Demoforeningen</strong>
+  <nav aria-label="Hovedmenu"><a href="index.html">Forside</a><a href="om.html">Om os</a><a href="medlemskab.html">Medlemskab</a></nav>
+  <a href="hjaelp.html">Hjælp</a>
+</header>
+<main>
+  <h1>Opret profil</h1>
+  <p>Trin 3 af 3.</p>
+  <!-- 3.3.8: indsæt er spærret, så password-manager og kopiering ikke virker -->
+  <label for="kode">Vælg adgangskode</label>
+  <input id="kode" type="password" autocomplete="new-password" onpaste="return false">
+  <!-- 2.5.7: kan kun sorteres ved at trække -->
+  <h2>Sorter emnerne efter interesse (træk)</h2>
+  <ul class="emner" id="emner">
+    <li draggable="true">Arrangementer</li><li draggable="true">Kurser</li><li draggable="true">Rabatter</li>
+  </ul>
+  <button class="naeste" type="button">Send tilmelding</button>
+  <footer><a href="presse.html">Presse</a><a href="job.html">Job</a><a href="privatliv.html">Privatlivspolitik</a></footer>
+</main>
+</div>
+<script>
+  let traek;
+  for (const li of document.querySelectorAll('#emner li')) {
+    li.addEventListener('dragstart', () => { traek = li; });
+    li.addEventListener('dragover', (e) => e.preventDefault());
+    li.addEventListener('drop', (e) => { e.preventDefault(); if (traek && traek !== li) li.before(traek); });
+  }
+</script>
+</body></html>

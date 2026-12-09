@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="da">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tilmelding, trin 1 af 3 – Demoforeningen</title>
+<link rel="stylesheet" href="faelles.css">
+<style>
+  .ikoner button { width: 14px; height: 14px; padding: 0; margin: 0 1px; font-size: 9px; } /* 2.5.8: for små og for tætte */
+  .boks { height: 2.8em; overflow: hidden; border: 1px solid #ccc; padding: 4px; width: 420px; } /* 1.4.12: skærer tekst af med mere afstand */
+  .tip { display: none; position: absolute; background: #ffd; border: 1px solid #aa8; padding: 6px; width: 260px; }
+  .tip.vis { display: block; }
+  .banner { position: fixed; left: 0; right: 0; bottom: 0; height: 140px; background: #123; color: #fff; padding: 16px; } /* 2.4.11: dækker fokus */
+  .fyld { height: 500px; }
+</style></head>
+<body><div class="side">
+<header>
+  <strong>Demoforeningen</strong>
+  <nav aria-label="Hovedmenu"><a href="index.html">Forside</a><a href="om.html">Om os</a><a href="medlemskab.html">Medlemskab</a></nav>
+  <a href="hjaelp.html">Hjælp</a>
+  <label style="display:inline;margin:0">Sprog
+    <select id="sprog" onchange="location.href = 'index.html?sprog=' + this.value"><option value="da">Dansk</option><option value="en">English</option></select>
+  </label>
+</header>
+<main>
+  <h1>Tilmeld dig nyhedsbrevet</h1>
+  <p>Trin 1 af 3. Læs om <a href="betingelser.html">vores betingelser</a>, før du tilmelder dig.</p>
+  <div class="ikoner"><button aria-label="Del">D</button><button aria-label="Udskriv">U</button><button aria-label="Gem">G</button></div>
+  <div class="boks">Nyhedsbrevet kommer en gang om måneden. Du kan altid afmelde dig igen via linket nederst i hver mail.</div>
+  <label for="email">E-mail</label>
+  <input id="email" name="email" type="email" autocomplete="email">
+  <button id="info" aria-label="Hvorfor skal vi bruge din e-mail?" aria-describedby="tip">?</button>
+  <div id="tip" class="tip" role="tooltip">Vi bruger kun din e-mail til at sende nyhedsbrevet.</div>
+  <br><button class="naeste" id="naeste">Næste</button>
+  <div class="fyld"></div>
+  <footer><a href="presse.html">Presse</a><a href="job.html">Job</a><a href="privatliv.html">Privatlivspolitik</a></footer>
+</main>
+</div>
+<div class="banner">Nyhed: Demoforeningen har fået ny hjemmeside.</div>
+<script>
+  // 1.4.13: vises ved fokus, kan ikke lukkes med Esc, forsvinder kun ved blur.
+  const info = document.getElementById('info'), tip = document.getElementById('tip');
+  info.addEventListener('focus', () => tip.classList.add('vis'));
+  info.addEventListener('blur', () => tip.classList.remove('vis'));
+  // 3.3.1: fejl vises kun med rød kant og aria-invalid, uden tekst.
+  document.getElementById('naeste').addEventListener('click', () => {
+    const e = document.getElementById('email');
+    if (!e.value) { e.classList.add('ugyldig'); e.setAttribute('aria-invalid', 'true'); return; }
+    location.href = 'side2.html';
+  });
+</script>
+</body></html>
